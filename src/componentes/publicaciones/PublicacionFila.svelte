@@ -16,7 +16,11 @@
   // Las fechas llegan en ISO; las mostramos en formato local.
   function formatoFecha(valor) {
     if (!valor) return null
-    return new Date(valor).toLocaleString()
+    return new Date(valor).toLocaleDateString('es-AR', {
+day: '2-digit',
+  month: '2-digit',
+  year: 'numeric'
+});
   }
 </script>
 

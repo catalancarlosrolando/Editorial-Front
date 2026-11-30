@@ -64,13 +64,13 @@
       eliminandoId={dispositivos.eliminandoId}
       onQuitar={dispositivos.quitar}
     />
-    <DispositivosPaginado
+    <!-- <DispositivosPaginado
       paginaActual={dispositivos.paginaActual}
       ultimaPagina={dispositivos.ultimaPagina}
       total={dispositivos.total}
       cargando={dispositivos.cargando}
       onAnterior={paginaAnterior}
       onSiguiente={paginaSiguiente}
-    />
+    /> -->
   {/if}
 </div>
