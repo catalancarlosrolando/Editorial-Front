@@ -23,6 +23,8 @@
   --color-fondo: #fafafa;
   /* gray-50: body y hover de fila */
   --color-panel: #ffffff;
+  /* gray-80: Cabecera fila */
+  --color-header: #dfdcdc;
   --color-gris-100: #f4f4f5;
   /* hover de ítems de navegación */
   --color-borde: #e4e4e7;
@@ -122,6 +124,7 @@ h2 {
    que aparece solo en modo tarjeta. Patrón responsive del design system. ── */
 .envoltura-tabla {
   overflow-x: auto;
+   max-height: 70vh;
   /* scroll horizontal si falta ancho en pantallas medianas */
 }
 
@@ -141,6 +144,19 @@ h2 {
   box-shadow: var(--anillo), var(--sombra);
   overflow: hidden;
 }
+thead {
+  position: sticky;
+    background: var(--color-header);
+
+  inset-block-start: 0; 
+  z-index: 1; /* Above sticky row headers */
+}
+
+tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  background: white; /* Required to cover background during scroll */
+}
 
 .tabla th {
   padding: 16px 12px;
@@ -158,6 +174,8 @@ h2 {
   padding-right: 24px;
 }
 
+
+
 .tabla td {
   padding: 16px 12px;
   border-top: 1px solid var(--color-borde);
@@ -167,6 +185,7 @@ h2 {
 .tabla tbody tr {
   transition: background-color 75ms;
 }
+
 
 .tabla tbody tr:hover {
   background: var(--color-fondo);
@@ -273,7 +292,10 @@ h2 {
 
 /* ── Badges: fondo 50 + borde 200 + texto 700 (gramática del sistema) ── */
 .badge {
-  display: inline-block;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 5px;
+  align-items: center;
   padding: 2px 10px;
   border-radius: 999px;
   font-size: 0.75rem;

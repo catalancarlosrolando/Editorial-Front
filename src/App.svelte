@@ -45,8 +45,13 @@
     if (navegacion.seccion === "/publicaciones") return "Publicaciones";
     if (navegacion.seccion === "/moderacion") return "Moderación";
     if (navegacion.seccion === "/login") return "Iniciar sesión";
-    if (navegacion.seccion === "/register" || navegacion.seccion === "/registro") return "Registrarse";
-    if (navegacion.seccion === "/reset-password") return "Restablecer contraseña";
+    if (
+      navegacion.seccion === "/register" ||
+      navegacion.seccion === "/registro"
+    )
+      return "Registrarse";
+    if (navegacion.seccion === "/reset-password")
+      return "Restablecer contraseña";
     return "Inicio";
   });
 
@@ -91,7 +96,7 @@
     <Spinner />
     <p>Verificando sesión…</p>
   </div>
-{:else if sesion.token && navegacion.seccion !== '/login' && navegacion.seccion !== '/register' && navegacion.seccion !== '/registro' && navegacion.seccion !== '/reset-password'}
+{:else if sesion.token && navegacion.seccion !== "/login" && navegacion.seccion !== "/register" && navegacion.seccion !== "/registro" && navegacion.seccion !== "/reset-password"}
   <a class="salto" href="#contenido">Saltar al contenido</a>
   <div class="disposicion">
     {#if menuLateralAbierto}
@@ -188,7 +193,7 @@
     position: fixed;
     inset-block: 0;
     left: 0;
-    width: 320px;
+    width: 250px;
     background: var(--color-panel);
     border-right: 1px solid var(--color-borde);
     display: flex;
@@ -344,13 +349,13 @@
   }
 
   /* Desktop: sidebar fija visible y sin hamburguesa */
-  @media (width >= 64rem) {
+  @media (width >= 90rem) {
     .lateral {
       transform: none;
     }
 
     .principal {
-      margin-left: 320px;
+      margin-left: 250px;
     }
 
     .hamburguesa {

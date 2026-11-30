@@ -1,5 +1,5 @@
 <script>
-  import Boton from './Boton.svelte'
+  import Boton from "./Boton.svelte";
 
   // Paginador reutilizable para TODO listado paginado. Extraído del paginado
   // de Dispositivos (fase 1) cuando la etapa C lo necesitó también en
@@ -7,17 +7,29 @@
   // de Y") y callback onCambiar(n) con el número de página destino.
   // 'total' y 'cargando' son opcionales: si vienen, se muestran el conteo de
   // registros y los botones se deshabilitan mientras carga.
-  let { pagina, ultimaPagina, onCambiar, total = null, cargando = false } = $props()
+  let {
+    pagina,
+    ultimaPagina,
+    onCambiar,
+    total = null,
+    cargando = false,
+  } = $props();
 </script>
 
 <div class="paginado">
   <span class="info">
-    {#if total !== null}{total} registro{total === 1 ? '' : 's'} · {/if}página {pagina} de {ultimaPagina}
+    {#if total !== null}{total} registro{total === 1 ? "" : "s"} ·
+    {/if}página {pagina} de {ultimaPagina}
   </span>
   <div class="botones">
-    <Boton variante="neutra" deshabilitado={cargando || pagina <= 1} onclick={() => onCambiar(pagina - 1)}>
+    <Boton
+      variante="neutra"
+      deshabilitado={cargando || pagina <= 1}
+      onclick={() => onCambiar(pagina - 1)}
+    >
       ← Anterior
     </Boton>
+    <!-- agregar boton a primera pagina-->
     <Boton
       variante="neutra"
       deshabilitado={cargando || pagina >= ultimaPagina}

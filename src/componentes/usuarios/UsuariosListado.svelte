@@ -6,7 +6,7 @@
   let { items, operando, onVerHistorial, onGestionarRoles, onCambiarEstado } = $props()
 </script>
 
-<div class="envoltura-tabla">
+<div class="envoltura-tabla" role="table" aria-label="Listado de usuarios">
   <table class="tabla">
     <thead>
       <tr>
