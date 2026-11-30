@@ -1,26 +1,29 @@
 <script>
-  import Spinner from '../comunes/Spinner.svelte'
-  import MensajeError from '../comunes/MensajeError.svelte'
-  import EstadoBadge from '../comunes/EstadoBadge.svelte'
-  import { etiquetaEstado } from './estados-publicacion.js'
+  import Spinner from "../comunes/Spinner.svelte";
+  import MensajeError from "../comunes/MensajeError.svelte";
+  import EstadoBadge from "../comunes/EstadoBadge.svelte";
+  import { etiquetaEstado } from "./estados-publicacion.js";
 
   // Contenido del detalle de una publicación (etapa D), adentro del
   // DialogoPublicacion (lo usan Publicaciones y Moderación). Muestra los
   // mismos 4 estados que un listado: cargando / error (con Reintentar) /
   // datos. El resumen de la fila basta para el encabezado; el cuerpo sale
   // de 'datos' (GET /posts/{id}).
-  let { resumen, datos, cargando, error, onReintentar } = $props()
+  let { resumen, datos, cargando, error, onReintentar } = $props();
 
   function formatoFecha(valor) {
-    if (!valor) return '—'
-    return new Date(valor).toLocaleString()
+    if (!valor) return "—";
+    return new Date(valor).toLocaleString();
   }
 </script>
 
 <div class="detalle">
   <div class="cabecera-detalle">
     <strong>{resumen.name}</strong>
-    <EstadoBadge estado={resumen.status} etiqueta={etiquetaEstado(resumen.status)} />
+    <EstadoBadge
+      estado={resumen.status}
+      etiqueta={etiquetaEstado(resumen.status)}
+    />
   </div>
 
   {#if cargando}
@@ -28,7 +31,7 @@
       <Spinner />
     </div>
   {:else if error}
-    <MensajeError mensaje={error} onReintentar={onReintentar} />
+    <MensajeError mensaje={error} {onReintentar} />
   {:else if datos}
     <p class="contenido">{datos.content}</p>
 
@@ -42,13 +45,13 @@
     <div class="grilla">
       <div>
         <span class="rotulo">Autor</span>
-        <span>{datos.user?.name ?? '—'}</span>
+        <span>{datos.user?.name ?? "—"}</span>
       </div>
       <div>
         <span class="rotulo">Canales</span>
         <span>
           {#if datos.channels?.length}
-            {datos.channels.map((c) => c.name).join(', ')}
+            {datos.channels.map((c) => c.name).join(", ")}
           {:else}
             —
           {/if}
@@ -58,7 +61,7 @@
         <span class="rotulo">Medios</span>
         <span>
           {#if datos.medias?.length}
-            {datos.medias.map((m) => m.name).join(', ')}
+            {datos.medias.map((m) => m.name).join(", ")}
           {:else}
             —
           {/if}
@@ -91,7 +94,12 @@
       {#if datos.attachments?.length}
         <ul>
           {#each datos.attachments as adjunto (adjunto.id)}
-            <li><span class="mono">{adjunto.mime_type}</span> · {adjunto.path}</li>
+            <li>
+              <span class="mono">{adjunto.mime_type}</span> · {adjunto.path}
+            </li>
+            <li>
+              <img src="http://localhost:8080/storage/{adjunto.path}" alt="" />
+            </li>
           {/each}
         </ul>
       {:else}

@@ -37,6 +37,7 @@
       etiqueta={`Acciones de ${dispositivo.uid}`}
       deshabilitado={eliminandoId === dispositivo.id}
       items={[
+        { etiqueta: 'Ver publicaciones en vivo', icono: 'ojo', alElegir: () => window.open(`/dispositivo/${dispositivo.uid}`, '_blank') },
         { etiqueta: 'Eliminar', icono: 'eliminar', peligroso: true, alElegir: () => onQuitar(dispositivo.id) }
       ]}
     />

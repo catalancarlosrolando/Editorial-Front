@@ -41,6 +41,7 @@ export async function listar(token, pagina = 1, filtros = {}) {
   if (!res.ok) throw new Error('HTTP ' + res.status)
   const cuerpo = await res.json()
   const datos = cuerpo.data ?? {}
+
   return {
     items: Array.isArray(datos.data) ? datos.data : [],
     paginaActual: datos.current_page ?? 1,
@@ -62,6 +63,7 @@ export async function detalle(token, id) {
   if (res.status === 401) throw new Error('SESION_INVALIDA')
   if (!res.ok) throw new Error('HTTP ' + res.status)
   const cuerpo = await res.json()
+
   return cuerpo.data
 }
 
