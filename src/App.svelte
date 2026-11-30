@@ -36,6 +36,7 @@
   const nombreSeccion = $derived.by(() => {
     if (navegacion.seccion === "/canales") return "Canales";
     if (navegacion.seccion === "/dispositivos") return "Dispositivos";
+    if (navegacion.seccion === "/dispositivo") return "Feed Dispositivo";
     if (navegacion.seccion === "/medios") return "Medios";
     if (navegacion.seccion === "/asignar-medios") return "Asignar medios";
     if (navegacion.seccion === "/asignar-canales") return "Asignar canales";
@@ -96,7 +97,7 @@
     <Spinner />
     <p>Verificando sesión…</p>
   </div>
-{:else if sesion.token && navegacion.seccion !== "/login" && navegacion.seccion !== "/register" && navegacion.seccion !== "/registro" && navegacion.seccion !== "/reset-password"}
+{:else if sesion.token && navegacion.seccion !== "/login" && navegacion.seccion !== "/register" && navegacion.seccion !== "/registro" && navegacion.seccion !== "/reset-password" && navegacion.seccion !== "/dispositivo"}
   <a class="salto" href="#contenido">Saltar al contenido</a>
   <div class="disposicion">
     {#if menuLateralAbierto}

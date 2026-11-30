@@ -16,6 +16,7 @@ import UsuariosPagina from './paginas/UsuariosPagina.svelte'
 import PublicadoresPagina from './paginas/PublicadoresPagina.svelte'
 import PublicacionesPagina from './paginas/PublicacionesPagina.svelte'
 import ModeracionPagina from './paginas/ModeracionPagina.svelte'
+import DispositivoFeedPagina from './paginas/DispositivoFeedPagina.svelte'
 
 // navigate se usa para redirigir por código (tras el login, ante un 401, etc.).
 // '/' y '/inicio' muestran la misma bienvenida: /inicio es la ruta del
@@ -29,6 +30,8 @@ export const { navigate } = createRouter({
   '/reset-password': ResetPasswordPagina,
   '/canales': CanalesPagina,
   '/dispositivos': DispositivosPagina,
+  '/dispositivo': DispositivoFeedPagina,
+  '/dispositivo/:uid': DispositivoFeedPagina,
   '/medios': MediosPagina,
   '/asignar-medios': AsignarMediosPagina,
   '/asignar-canales': AsignarCanalesPagina,

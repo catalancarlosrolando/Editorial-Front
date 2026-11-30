@@ -124,7 +124,7 @@ h2 {
    que aparece solo en modo tarjeta. Patrón responsive del design system. ── */
 .envoltura-tabla {
   overflow-x: auto;
-   max-height: 70vh;
+  max-height: 70vh;
   /* scroll horizontal si falta ancho en pantallas medianas */
 }
 
@@ -144,18 +144,21 @@ h2 {
   box-shadow: var(--anillo), var(--sombra);
   overflow: hidden;
 }
-thead {
-  position: sticky;
-    background: var(--color-header);
 
-  inset-block-start: 0; 
-  z-index: 1; /* Above sticky row headers */
+.tabla thead {
+  position: sticky;
+  background: var(--color-header);
+
+  inset-block-start: 0;
+  z-index: 1;
+  /* Above sticky row headers */
 }
 
-tbody th {
+.tabla tbody th {
   position: sticky;
   inset-inline-start: 0;
-  background: white; /* Required to cover background during scroll */
+  background: white;
+  /* Required to cover background during scroll */
 }
 
 .tabla th {
