@@ -219,7 +219,7 @@
 
   .registro {
     width: 100%;
-    max-width: 28rem;
+    max-width: 32rem;
     display: flex;
     flex-direction: column;
     gap: 1rem;

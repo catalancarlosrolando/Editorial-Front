@@ -9,6 +9,7 @@ import { mensajeDeError } from '../errores.js'
  */
 export function useDeviceFeed(getUid) {
   let publicaciones = $state([])
+  let currentId = $state(null)
   let cargando = $state(false)
   let error = $state('')
   let conectado = $state(false)
@@ -19,6 +20,37 @@ export function useDeviceFeed(getUid) {
 
   const resolveUid = () => {
     return typeof getUid === 'function' ? getUid() : getUid
+  }
+
+  function syncPublicaciones(incoming) {
+    const next = (Array.isArray(incoming) ? incoming : []).filter((publication) => publication?.id)
+    const unchanged = publicaciones.length === next.length
+      && publicaciones.every((publication, index) => {
+        const replacement = next[index]
+        return publication.id === replacement.id
+          && publication.updated_at === replacement.updated_at
+          && publication.name === replacement.name
+          && publication.content === replacement.content
+          && publication.type === replacement.type
+      })
+
+    if (!unchanged) {
+      publicaciones = next
+    }
+
+    if (publicaciones.length === 0) {
+      currentId = null
+    } else if (!currentId || !publicaciones.some((publication) => publication.id === currentId)) {
+      currentId = publicaciones[0].id
+    }
+  }
+
+  function advancePublication() {
+    if (publicaciones.length === 0) return null
+    const index = publicaciones.findIndex((publication) => publication.id === currentId)
+    const nextIndex = index < 0 ? 0 : (index + 1) % publicaciones.length
+    currentId = publicaciones[nextIndex].id
+    return publicaciones[nextIndex]
   }
 
   /**
@@ -35,7 +67,8 @@ export function useDeviceFeed(getUid) {
 
     try {
       const data = await obtenerFeedDispositivo(currentUid)
-      publicaciones = Array.isArray(data) ? data : (data?.publicaciones || data?.items || [])
+      const incoming = Array.isArray(data) ? data : (data?.publicaciones || data?.items || [])
+      syncPublicaciones(incoming)
 
     } catch (e) {
       error = mensajeDeError(e)
@@ -104,6 +137,12 @@ export function useDeviceFeed(getUid) {
     get publicaciones() {
       return publicaciones
     },
+    get currentId() {
+      return currentId
+    },
+    get currentPublication() {
+      return publicaciones.find((publication) => publication.id === currentId) ?? null
+    },
     get cargando() {
       return cargando
     },
@@ -114,6 +153,8 @@ export function useDeviceFeed(getUid) {
       return conectado
     },
     cargarFeed,
+    syncPublicaciones,
+    advancePublication,
     conectar,
     desconectar
   }
