@@ -1,15 +1,20 @@
 <script>
   import { publicationMedia } from '../../engine/adaptiveEngine.js'
+  import { leerContenidoPublicacion } from '../../engine/publicationContent.js'
   let { publication } = $props()
   const url = $derived(publicationMedia(publication))
-  const text = $derived(publication?.content ? publication.content : '')
+  const content = $derived(leerContenidoPublicacion(publication))
 </script>
 
-<section class="renderer" class:split={Boolean(text)}>
-  {#if text}
-    <article class="text-panel">
+<section
+  class="renderer"
+  class:split={Boolean(content.text)}
+  style:background={content.backgroundColor}
+>
+  {#if content.text}
+    <article class="text-panel" style:color={content.fontColor}>
       {#if publication?.name}<h1>{publication.name}</h1>{/if}
-      <p>{text}</p>
+      <p>{content.text}</p>
     </article>
   {/if}
   {#if url}<img src={url} alt={publication?.name || 'Imagen de la publicación'} />{/if}
@@ -22,7 +27,6 @@
     display: grid;
     place-items: center;
     overflow: hidden;
-    background: #111827;
   }
 
   .renderer.split {
@@ -42,7 +46,6 @@
     display: grid;
     align-content: center;
     padding: 5vw;
-    color: white;
   }
 
   h1 {

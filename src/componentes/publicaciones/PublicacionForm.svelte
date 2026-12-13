@@ -6,6 +6,7 @@
   import GrupoCasillas from '../comunes/GrupoCasillas.svelte'
   import MensajeError from '../comunes/MensajeError.svelte'
   import Icono from '../comunes/Icono.svelte'
+  import { leerContenidoPublicacion } from '../../engine/publicationContent.js'
 
   // Formulario dual de publicación (etapa E): crear (inicial = null) y
   // editar (inicial = la fila del listado, que trae channels y medias
@@ -39,10 +40,13 @@
   // posts) siempre arranca con datos frescos. Los nombres de campo son los
   // que espera la API (name, content, ...), en inglés como en CanalForm.
   // svelte-ignore state_referenced_locally
-  const { name: nombreInicial = '', content: contenidoInicial = '', type: tipoInicial = '' } =
-    inicial ?? {}
+  const { name: nombreInicial = '', type: tipoInicial = '' } = inicial ?? {}
+  // svelte-ignore state_referenced_locally
+  const contenidoInicial = leerContenidoPublicacion(inicial)
   let name = $state(nombreInicial)
-  let content = $state(contenidoInicial)
+  let content = $state(contenidoInicial.text)
+  let contentBackgroundColor = $state(contenidoInicial.backgroundColor)
+  let contentFontColor = $state(contenidoInicial.fontColor)
   let type = $state(tipoInicial)
   // svelte-ignore state_referenced_locally
   let scheduledAt = $state(inicial?.scheduled_at ? aDatetimeLocal(inicial.scheduled_at) : '')
@@ -169,7 +173,11 @@
     onGuardar(
       {
         name,
-        content,
+        content: {
+          text: content,
+          backgroundColor: contentBackgroundColor,
+          fontColor: contentFontColor
+        },
         type,
         scheduled_at: scheduledAt ? aMysql(scheduledAt) : null,
         channel_ids: canalesElegidos,
@@ -181,6 +189,18 @@
 
   const opcionesCanales = $derived(canales.map((c) => ({ id: c.id, etiqueta: c.name })))
   const opcionesMedios = $derived(medios.map((m) => ({ id: m.id, etiqueta: m.name })))
+  const erroresContenido = $derived([
+    ...(errores.content ?? []),
+    ...(errores['content.text'] ?? [])
+  ])
+  const erroresColorFondo = $derived([
+    ...(errores['content.backgroundColor'] ?? []),
+    ...(errores.backgroundColor ?? [])
+  ])
+  const erroresColorTexto = $derived([
+    ...(errores['content.fontColor'] ?? []),
+    ...(errores.fontColor ?? [])
+  ])
   const textoVacioMedios = $derived(
     canalesElegidos.length === 0
       ? 'Elegí primero al menos un canal.'
@@ -211,8 +231,27 @@
     filas={6}
     longitudMaxima={10000}
     placeholder="Texto de la publicación (máx. 10.000 caracteres)"
-    errores={errores.content ?? []}
+    errores={erroresContenido}
   />
+  <div class="fila-doble">
+    <Campo
+      id="post-color-fondo"
+      etiqueta="Color de fondo"
+      tipo="color"
+      bind:valor={contentBackgroundColor}
+      errores={erroresColorFondo}
+    />
+    <Campo
+      id="post-color-texto"
+      etiqueta="Color del texto"
+      tipo="color"
+      bind:valor={contentFontColor}
+      errores={erroresColorTexto}
+    />
+  </div>
+  <p class="vista-color" style:background={contentBackgroundColor} style:color={contentFontColor}>
+    Vista previa del contenido con colores elegidos
+  </p>
   <div class="fila-doble">
     <Seleccion
       id="post-tipo"
@@ -358,6 +397,15 @@
     padding: 0.6rem 0.75rem;
     color: #b91c1c; /* danger-700 */
     font-size: 0.875rem;
+  }
+
+  .vista-color {
+    margin: -0.15rem 0 0;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-campo);
+    padding: 0.6rem 0.75rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
   }
 
   /* Bloque de adjuntos (etapa F), mismo estilo de fieldset que el resto */

@@ -1,10 +1,16 @@
 <script>
+  import { leerContenidoPublicacion } from '../../engine/publicationContent.js'
   let { publication } = $props()
+  const content = $derived(leerContenidoPublicacion(publication))
 </script>
 
-<section class="renderer text-only">
+<section
+  class="renderer text-only"
+  style:background={content.backgroundColor}
+  style:color={content.fontColor}
+>
   {#if publication?.name}<h1>{publication.name}</h1>{/if}
-  {#if publication?.content}<p>{publication.content}</p>{/if}
+  {#if content.text}<p>{content.text}</p>{/if}
 </section>
 
 <style>
@@ -19,8 +25,6 @@
     place-content: center;
     padding: 8vw;
     text-align: center;
-    background: #111827;
-    color: white;
   }
 
   h1 {

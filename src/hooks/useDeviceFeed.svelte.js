@@ -1,6 +1,7 @@
 import { obtenerFeedDispositivo } from '../api/deviceFeed.api.js'
 import { subscribeDeviceFeed } from '../services/echo.js'
 import { mensajeDeError } from '../errores.js'
+import { firmaContenidoPublicacion } from '../engine/publicationContent.js'
 
 /**
  * Hook para gestionar las publicaciones de un dispositivo en tiempo real con Laravel Reverb.
@@ -30,7 +31,7 @@ export function useDeviceFeed(getUid) {
         return publication.id === replacement.id
           && publication.updated_at === replacement.updated_at
           && publication.name === replacement.name
-          && publication.content === replacement.content
+          && firmaContenidoPublicacion(publication) === firmaContenidoPublicacion(replacement)
           && publication.type === replacement.type
       })
 
