@@ -12,8 +12,6 @@
   import Confirmar from '../componentes/comunes/Confirmar.svelte'
   import PublicacionesFiltros from '../componentes/publicaciones/PublicacionesFiltros.svelte'
   import PublicacionesListado from '../componentes/publicaciones/PublicacionesListado.svelte'
-  import PublicacionForm from '../componentes/publicaciones/PublicacionForm.svelte'
-  import { TIPOS_POST } from '../componentes/publicaciones/estados-publicacion.js'
 
   const publicaciones = usePublicaciones()
 
@@ -22,12 +20,6 @@
   // panel de permisos con salida a /inicio. La lista de permisos viene del
   // login (usuario.permissions), así que el chequeo es local e instantáneo.
   const puedeVer = $derived(sesion.token && tienePermiso('editar-contenido'))
-
-  // Estado de PANTALLA del formulario (etapa E): cerrado, o abierto para
-  // crear (editando = null) o para editar (editando = la fila elegida). Los
-  // datos del formulario (canales, medios, guardado) viven en el hook.
-  let formularioVisible = $state(false)
-  let editando = $state(null)
 
   // Estado de PANTALLA del Confirmar (etapa F): { tipo, post } o null.
   // 'archivar' → confirm seco (RN-P10); 'detener' → motivo obligatorio
@@ -117,45 +109,16 @@
     return items
   }
 
-  // Abrir el formulario carga los datos del cascada: los canales autorizados
-  // (RN-P01) y, en edición, los medios de los canales de ese post. En crear
-  // el cascada arranca sin canales elegidos → catálogo de medios vacío.
+  // Crear/editar se resuelve en una página aparte para evitar overlays y
+  // bloqueo de scroll en esta vista de listado.
   function abrirParaCrear() {
-    editando = null
-    formularioVisible = true
-    publicaciones.quitarMensaje()
-    publicaciones.limpiarErroresFormulario()
-    publicaciones.cargarCanales()
-    publicaciones.cargarMedios([])
+    publicaciones.cerrarDetalle()
+    navigate('/publicaciones/nueva')
   }
 
   function abrirParaEditar(post) {
-    editando = post
-    formularioVisible = true
-    publicaciones.quitarMensaje()
-    publicaciones.limpiarErroresFormulario()
-    publicaciones.cargarCanales()
-    publicaciones.cargarMedios((post.channels ?? []).map((c) => c.id))
-  }
-
-  function cerrarFormulario() {
-    formularioVisible = false
-    editando = null
-    publicaciones.limpiarErroresFormulario()
-  }
-
-  // El formulario avisa "guardé" con los datos (y los adjuntos nuevos,
-  // etapa F); la página decide si era alta o edición. Si el hook devuelve
-  // true, el listado ya se recargó solo.
-  async function guardar(datos, adjuntos) {
-    const guardado = await publicaciones.guardar(editando, datos, adjuntos)
-    if (guardado) cerrarFormulario()
-  }
-
-  // El cascada: el formulario reporta la selección nueva de canales y el
-  // hook recarga el catálogo de medios (con guardia anti-carrera).
-  function canalesCambian(ids) {
-    publicaciones.cargarMedios(ids)
+    publicaciones.cerrarDetalle()
+    navigate(`/publicaciones/${post.id}/editar`)
   }
 
   // ── Etapa F: diálogos de confirmación ──
@@ -247,7 +210,7 @@
   {:else}
     <div class="cabecera">
       <h1>Publicaciones</h1>
-      <Boton onclick={abrirParaCrear} deshabilitado={formularioVisible}>+ Nueva publicación</Boton>
+      <Boton onclick={abrirParaCrear}>+ Nueva publicación</Boton>
     </div>
 
     {#if publicaciones.mensaje}
@@ -256,31 +219,6 @@
 
     {#if publicaciones.errorOperacion}
       <p class="aviso-error" role="alert" transition:fade>{publicaciones.errorOperacion}</p>
-    {/if}
-
-    {#if formularioVisible}
-      <!-- {#key} recrea el formulario al pasar de crear a editar (o entre
-           posts): así el $state local arranca con los datos del post
-           elegido, como en CanalesPagina. -->
-      {#key editando?.id ?? 'nueva'}
-        <PublicacionForm
-          inicial={editando}
-          tipos={TIPOS_POST}
-          canales={publicaciones.canalesUsuario}
-          medios={publicaciones.mediasDisponibles}
-          adjuntosExistentes={editando?.attachments ?? []}
-          cargandoCanales={publicaciones.cargandoCanales}
-          cargandoMedios={publicaciones.cargandoMedios}
-          errorCanales={publicaciones.errorCanales}
-          errorMedios={publicaciones.errorMedios}
-          errores={publicaciones.erroresFormulario}
-          error={publicaciones.errorFormulario}
-          guardando={publicaciones.guardando}
-          onGuardar={guardar}
-          onCancelar={cerrarFormulario}
-          onCanalesCambian={canalesCambian}
-        />
-      {/key}
     {/if}
 
     <PublicacionesFiltros onFiltrar={filtrar} />

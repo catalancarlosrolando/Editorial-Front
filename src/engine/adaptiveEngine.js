@@ -1,3 +1,5 @@
+import { leerContenidoPublicacion } from './publicationContent.js'
+
 export function mediaUrl(path) {
   if (!path) return ''
   
@@ -24,7 +26,8 @@ export function attachmentKind(attachment) {
 }
 
 export function resolvePublicationRenderer(publication) {
-  const text = String(publication?.content ?? publication?.name ?? '').trim()
+  const { text } = leerContenidoPublicacion(publication)
+  const textoNormalizado = String(text ?? publication?.name ?? '').trim()
   
   const attachments = Array.isArray(publication?.attachments) ? publication.attachments : []
   
@@ -33,8 +36,8 @@ export function resolvePublicationRenderer(publication) {
   
     const kind = attachmentKind(media)
 
-  if (text && kind === 'image') return 'text-image'
-  if (text && kind === 'video') return 'text-video'
+  if (textoNormalizado && kind === 'image') return 'text-image'
+  if (textoNormalizado && kind === 'video') return 'text-video'
   if (kind === 'image') return 'image'
   if (kind === 'video') return 'video'
   return 'text'

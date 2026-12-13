@@ -3,6 +3,7 @@
   import MensajeError from "../comunes/MensajeError.svelte";
   import EstadoBadge from "../comunes/EstadoBadge.svelte";
   import { etiquetaEstado } from "./estados-publicacion.js";
+  import { leerContenidoPublicacion } from "../../engine/publicationContent.js";
 
   // Contenido del detalle de una publicación (etapa D), adentro del
   // DialogoPublicacion (lo usan Publicaciones y Moderación). Muestra los
@@ -15,6 +16,8 @@
     if (!valor) return "—";
     return new Date(valor).toLocaleString();
   }
+
+  const contenido = $derived(leerContenidoPublicacion(datos));
 </script>
 
 <div class="detalle">
@@ -33,7 +36,9 @@
   {:else if error}
     <MensajeError mensaje={error} {onReintentar} />
   {:else if datos}
-    <p class="contenido">{datos.content}</p>
+    <p class="contenido" style:background={contenido.backgroundColor} style:color={contenido.fontColor}>
+      {contenido.text}
+    </p>
 
     {#if datos.moderator_comments}
       <p class="comentarios">
@@ -141,6 +146,8 @@
     max-height: 12rem;
     overflow-y: auto;
     margin: 0;
+    border-radius: var(--radio-campo);
+    padding: 0.6rem 0.75rem;
   }
 
   .comentarios {
