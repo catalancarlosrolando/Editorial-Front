@@ -110,13 +110,13 @@
     {/if}
 
     <aside class="lateral" class:abierta={menuLateralAbierto}>
-      <div class="marca"><span>Editorial Dashboard</span></div>
+      <div class="marca"><span>Editorial</span></div>
       <NavegacionBarra {tienePermiso} {tieneRol} />
       <div class="pie">
         <div class="usuario">
-          <span class="inicial"
-            >{sesion.usuario?.name?.charAt(0)?.toUpperCase() ?? "?"}</span
-          >
+          <span class="inicial"></span>
+          {sesion.usuario?.name?.charAt(0)?.toUpperCase() ?? "?"}
+
           <span class="nombre">{sesion.usuario?.name}</span>
         </div>
         <button type="button" class="salir" onclick={salir}>

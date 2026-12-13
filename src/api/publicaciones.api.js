@@ -41,6 +41,7 @@ export async function listar(token, pagina = 1, filtros = {}) {
   if (!res.ok) throw new Error('HTTP ' + res.status)
   const cuerpo = await res.json()
   const datos = cuerpo.data ?? {}
+  console.log("datos:", datos)
 
   return {
     items: Array.isArray(datos.data) ? datos.data : [],
