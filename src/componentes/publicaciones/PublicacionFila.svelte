@@ -1,8 +1,8 @@
 <script>
-  import Icono from '../comunes/Icono.svelte'
-  import EstadoBadge from '../comunes/EstadoBadge.svelte'
-  import MenuAcciones from '../comunes/MenuAcciones.svelte'
-  import { etiquetaEstado, etiquetaTipo } from './estados-publicacion.js'
+  import Icono from "../comunes/Icono.svelte";
+  import EstadoBadge from "../comunes/EstadoBadge.svelte";
+  import MenuAcciones from "../comunes/MenuAcciones.svelte";
+  import { etiquetaEstado, etiquetaTipo } from "./estados-publicacion.js";
 
   // Una fila del listado de publicaciones (etapas D, E y F). La interacción
   // de la etapa D es el DETALLE EN DIÁLOGO — un botón por fila que avisa
@@ -11,16 +11,16 @@
   // <tr> ni colspan). La fila NO decide qué acciones ofrecer: la página le
   // pasa el menú ya armado (`acciones`) según estado, dueño y rol (etapas E
   // y F). Cada item es { etiqueta, icono, peligroso?, alElegir }.
-  let { post, onVerDetalle, acciones = [], ocupado = false } = $props()
+  let { post, onVerDetalle, acciones = [], ocupado = false } = $props();
 
   // Las fechas llegan en ISO; las mostramos en formato local.
   function formatoFecha(valor) {
-    if (!valor) return null
-    return new Date(valor).toLocaleDateString('es-AR', {
-day: '2-digit',
-  month: '2-digit',
-  year: 'numeric'
-});
+    if (!valor) return null;
+    return new Date(valor).toLocaleDateString("es-AR", {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+    });
   }
 </script>
 
@@ -44,7 +44,7 @@ day: '2-digit',
     <span class="celda-etiqueta">Tipo</span>
     {etiquetaTipo(post.type)}
   </td>
-  <td>
+  <td class="celda-estado">
     <span class="celda-etiqueta">Estado</span>
     <EstadoBadge estado={post.status} etiqueta={etiquetaEstado(post.status)} />
   </td>
@@ -62,12 +62,12 @@ day: '2-digit',
   </td>
   <td>
     <span class="celda-etiqueta">Autor</span>
-    {post.user?.name ?? '—'}
+    {post.user?.name ?? "—"}
   </td>
   <td>
     <span class="celda-etiqueta">Fechas</span>
     <span class="fechas">
-      <span>Creada {formatoFecha(post.created_at) ?? '—'}</span>
+      <span>Creada {formatoFecha(post.created_at) ?? "—"}</span>
       {#if post.scheduled_at}
         <span>Programada {formatoFecha(post.scheduled_at)}</span>
       {/if}
@@ -78,7 +78,11 @@ day: '2-digit',
   </td>
   <td>
     <span class="celda-etiqueta">Acciones</span>
-    <MenuAcciones etiqueta="Acciones de la publicación" items={acciones} deshabilitado={ocupado} />
+    <MenuAcciones
+      etiqueta="Acciones de la publicación"
+      items={acciones}
+      deshabilitado={ocupado}
+    />
   </td>
 </tr>
 
@@ -144,5 +148,14 @@ day: '2-digit',
     gap: 2px;
     font-size: 0.8125rem;
     color: var(--color-texto-medio);
+  }
+
+  .celda-estado :global(.badge) {
+    max-width: 100%;
+    padding: 0.15rem 0.45rem;
+    font-size: 0.65rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 </style>

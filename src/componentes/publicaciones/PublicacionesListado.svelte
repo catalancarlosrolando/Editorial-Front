@@ -27,7 +27,7 @@
       <tr>
         <th>Publicación</th>
         <th>Tipo</th>
-        <th>Estado</th>
+        <th class="col-estado">Estado</th>
         <th>Canales</th>
         <th>Autor</th>
         <th>Fechas</th>
@@ -51,3 +51,10 @@
   onCerrar={onCerrarDetalle}
   onReintentar={onReintentarDetalle}
 />
+
+<style>
+  .col-estado {
+    width: 1%;
+    white-space: nowrap;
+  }
+</style>

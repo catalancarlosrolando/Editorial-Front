@@ -8,8 +8,8 @@
 // explícitamente en la query — por eso la opción existe en el select.
 export const ESTADOS_POST = [
   { value: 'draft', label: 'Borrador' },
-  { value: 'pending_review', label: 'Pendiente de revisión' },
-  { value: 'approved_by_moderator', label: 'Aprobada por moderación' },
+  { value: 'pending_review', label: 'Pendiente' },
+  { value: 'approved_by_moderator', label: 'Aprobado' },
   { value: 'published', label: 'Publicada' },
   { value: 'scheduled', label: 'Programada' },
   { value: 'archived', label: 'Archivada' }
