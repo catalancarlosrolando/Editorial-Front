@@ -133,45 +133,16 @@
     return items;
   }
 
-  // Abrir el formulario carga los datos del cascada: los canales autorizados
-  // (RN-P01) y, en edición, los medios de los canales de ese post. En crear
-  // el cascada arranca sin canales elegidos → catálogo de medios vacío.
+  // Crear/editar se resuelve en una página aparte para evitar overlays y
+  // bloqueo de scroll en esta vista de listado.
   function abrirParaCrear() {
-    editando = null;
-    formularioVisible = true;
-    publicaciones.quitarMensaje();
-    publicaciones.limpiarErroresFormulario();
-    publicaciones.cargarCanales();
-    publicaciones.cargarMedios([]);
+    publicaciones.cerrarDetalle()
+    navigate('/publicaciones/nueva')
   }
 
   function abrirParaEditar(post) {
-    editando = post;
-    formularioVisible = true;
-    publicaciones.quitarMensaje();
-    publicaciones.limpiarErroresFormulario();
-    publicaciones.cargarCanales();
-    publicaciones.cargarMedios((post.channels ?? []).map((c) => c.id));
-  }
-
-  function cerrarFormulario() {
-    formularioVisible = false;
-    editando = null;
-    publicaciones.limpiarErroresFormulario();
-  }
-
-  // El formulario avisa "guardé" con los datos (y los adjuntos nuevos,
-  // etapa F); la página decide si era alta o edición. Si el hook devuelve
-  // true, el listado ya se recargó solo.
-  async function guardar(datos, adjuntos) {
-    const guardado = await publicaciones.guardar(editando, datos, adjuntos);
-    if (guardado) cerrarFormulario();
-  }
-
-  // El cascada: el formulario reporta la selección nueva de canales y el
-  // hook recarga el catálogo de medios (con guardia anti-carrera).
-  function canalesCambian(ids) {
-    publicaciones.cargarMedios(ids);
+    publicaciones.cerrarDetalle()
+    navigate(`/publicaciones/${post.id}/editar`)
   }
 
   // ── Etapa F: diálogos de confirmación ──
@@ -273,9 +244,7 @@
   {:else}
     <div class="cabecera">
       <h1>Publicaciones</h1>
-      <Boton onclick={abrirParaCrear} deshabilitado={formularioVisible}>
-        + Nueva publicación
-      </Boton>
+      <Boton onclick={abrirParaCrear}>+ Nueva publicación</Boton>
     </div>
 
     {#if publicaciones.mensaje}
@@ -286,31 +255,6 @@
       <p class="aviso-error" role="alert" transition:fade>
         {publicaciones.errorOperacion}
       </p>
-    {/if}
-
-    {#if formularioVisible}
-      <!-- {#key} recrea el formulario al pasar de crear a editar (o entre
-           posts): así el $state local arranca con los datos del post
-           elegido, como en CanalesPagina. -->
-      {#key editando?.id ?? "nueva"}
-        <PublicacionForm
-          inicial={editando}
-          tipos={TIPOS_POST}
-          canales={publicaciones.canalesUsuario}
-          medios={publicaciones.mediasDisponibles}
-          adjuntosExistentes={editando?.attachments ?? []}
-          cargandoCanales={publicaciones.cargandoCanales}
-          cargandoMedios={publicaciones.cargandoMedios}
-          errorCanales={publicaciones.errorCanales}
-          errorMedios={publicaciones.errorMedios}
-          errores={publicaciones.erroresFormulario}
-          error={publicaciones.errorFormulario}
-          guardando={publicaciones.guardando}
-          onGuardar={guardar}
-          onCancelar={cerrarFormulario}
-          onCanalesCambian={canalesCambian}
-        />
-      {/key}
     {/if}
 
     <PublicacionesFiltros onFiltrar={filtrar} />

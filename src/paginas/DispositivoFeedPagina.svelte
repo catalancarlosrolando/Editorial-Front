@@ -1,5 +1,5 @@
 <script>
-  import { onDestroy } from 'svelte'
+  import { onDestroy, onMount } from 'svelte'
   import { useDeviceFeed } from '../hooks/useDeviceFeed.svelte.js'
   import { createPlaybackEngine } from '../engine/playbackEngine.js'
   import { resolvePublicationRenderer } from '../engine/adaptiveEngine.js'
@@ -35,6 +35,16 @@
     playback.refresh()
   })
 
+  onMount(() => {
+    document.documentElement.classList.add('player-fullscreen')
+    document.body.classList.add('player-fullscreen')
+
+    return () => {
+      document.documentElement.classList.remove('player-fullscreen')
+      document.body.classList.remove('player-fullscreen')
+    }
+  })
+
   onDestroy(() => {
     playback.stop()
     feed.desconectar()
@@ -68,9 +78,9 @@
 </main>
 
 <style>
-  :global(html),
-  :global(body),
-  :global(#app) {
+  :global(html.player-fullscreen),
+  :global(body.player-fullscreen),
+  :global(body.player-fullscreen #app) {
     width: 100%;
     height: 100%;
     margin: 0;
@@ -81,7 +91,7 @@
     position: relative;
     width: 100vw;
     height: 100vh;
-    background: #111827;
+    background: #3d61af;
   }
 
   .channel-badges {
@@ -92,6 +102,7 @@
     display: flex;
     gap: 0.75rem;
     flex-wrap: wrap;
+    
   }
 
   .channel-badge {
@@ -100,7 +111,7 @@
     padding: 0.55rem 0.9rem;
     border: 1px solid rgb(255 255 255 / 0.25);
     border-radius: 9999px;
-    background: rgb(17 24 39 / 0.78);
+    background: rgba(48, 77, 140, 0.78);
     color: white;
     font-size: clamp(0.75rem, 1vw, 1.1rem);
     font-weight: 700;

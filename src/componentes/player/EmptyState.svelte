@@ -10,7 +10,7 @@
     display: grid;
     place-content: center;
     text-align: center;
-    background: #111827;
+    background: #0e2557;
     color: white;
   }
 

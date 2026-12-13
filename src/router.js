@@ -15,6 +15,7 @@ import NotificacionesPagina from './paginas/NotificacionesPagina.svelte'
 import UsuariosPagina from './paginas/UsuariosPagina.svelte'
 import PublicadoresPagina from './paginas/PublicadoresPagina.svelte'
 import PublicacionesPagina from './paginas/PublicacionesPagina.svelte'
+import PublicacionEditorPagina from './paginas/PublicacionEditorPagina.svelte'
 import ModeracionPagina from './paginas/ModeracionPagina.svelte'
 import DispositivoFeedPagina from './paginas/DispositivoFeedPagina.svelte'
 
@@ -39,5 +40,7 @@ export const { navigate } = createRouter({
   '/usuarios': UsuariosPagina,
   '/publicadores': PublicadoresPagina,
   '/publicaciones': PublicacionesPagina,
+  '/publicaciones/nueva': PublicacionEditorPagina,
+  '/publicaciones/:id/editar': PublicacionEditorPagina,
   '/moderacion': ModeracionPagina
 })
