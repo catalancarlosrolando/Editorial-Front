@@ -1,8 +1,19 @@
 <script>
   import NotificacionFila from './NotificacionFila.svelte'
+  import DialogoNotificacion from './DialogoNotificacion.svelte'
 
   // Tabla de notificaciones. Las callbacks suben con el id de la fila.
   let { items, operandoId = null, onMarcarLeida, onEliminar } = $props()
+
+  let notificacionDetalleId = $state(null)
+  let notificacionDetalle = $derived(items.find((n) => n.id === notificacionDetalleId) ?? null)
+
+  function verDetalle(notificacion) {
+    notificacionDetalleId = notificacion.id
+    if (!notificacion.leida) {
+      onMarcarLeida(notificacion.id)
+    }
+  }
 </script>
 
 <div class="envoltura-tabla">
@@ -21,6 +32,7 @@
         <NotificacionFila
           notificacion={notificacion}
           operando={operandoId === notificacion.id}
+          onVerDetalle={verDetalle}
           onMarcarLeida={() => onMarcarLeida(notificacion.id)}
           onEliminar={() => onEliminar(notificacion.id)}
         />
@@ -28,3 +40,8 @@
     </tbody>
   </table>
 </div>
+
+<DialogoNotificacion
+  notificacion={notificacionDetalle}
+  onCerrar={() => (notificacionDetalleId = null)}
+/>

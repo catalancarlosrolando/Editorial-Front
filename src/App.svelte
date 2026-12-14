@@ -116,7 +116,6 @@
       <div class="pie">
         <div class="usuario">
           <span class="inicial"></span>
-          {sesion.usuario?.name?.charAt(0)?.toUpperCase() ?? "?"}
 
           <span class="nombre">{sesion.usuario?.name}</span>
         </div>
@@ -402,34 +401,34 @@
     }
 
     .topbar-acciones {
-    margin-left: auto;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
 
-  .boton-tema {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    border-radius: var(--radio-boton);
-    border: 1px solid var(--color-borde);
-    background: var(--color-panel);
-    color: var(--color-texto-medio);
-    cursor: pointer;
-    transition:
-      background-color var(--transicion),
-      color var(--transicion);
-  }
+    .boton-tema {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: var(--radio-boton);
+      border: 1px solid var(--color-borde);
+      background: var(--color-panel);
+      color: var(--color-texto-medio);
+      cursor: pointer;
+      transition:
+        background-color var(--transicion),
+        color var(--transicion);
+    }
 
-  .boton-tema:hover {
-    background: var(--color-gris-100);
-    color: var(--color-texto);
-  }
+    .boton-tema:hover {
+      background: var(--color-gris-100);
+      color: var(--color-texto);
+    }
 
-  .hamburguesa {
+    .hamburguesa {
       display: none;
     }
 

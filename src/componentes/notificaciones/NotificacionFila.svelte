@@ -1,9 +1,10 @@
 <script>
+  import Icono from '../comunes/Icono.svelte'
   import MenuAcciones from '../comunes/MenuAcciones.svelte'
 
   // Una fila del listado de notificaciones. Si ya está leída, el menú solo
   // ofrece Eliminar (marcar como leída no tiene sentido dos veces).
-  let { notificacion, operando = false, onMarcarLeida, onEliminar } = $props()
+  let { notificacion, operando = false, onVerDetalle, onMarcarLeida, onEliminar } = $props()
 
   // Las fechas llegan en ISO; las mostramos en formato local.
   function formatoFecha(valor) {
@@ -15,7 +16,18 @@
 <tr>
   <td>
     <span class="celda-etiqueta">Título</span>
-    <span class="titulo" class:sin-leer={!notificacion.leida}>{notificacion.titulo}</span>
+    <span class="titulo-celda">
+      <button
+        type="button"
+        class="ver-detalle"
+        aria-haspopup="dialog"
+        aria-label="Ver detalle de {notificacion.titulo}"
+        onclick={() => onVerDetalle(notificacion)}
+      >
+        <Icono nombre="ojo" tamano={16} />
+      </button>
+      <span class="titulo" class:sin-leer={!notificacion.leida}>{notificacion.titulo}</span>
+    </span>
   </td>
   <td>
     <span class="celda-etiqueta">Mensaje</span>
@@ -47,6 +59,38 @@
 </tr>
 
 <style>
+  .titulo-celda {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-width: 0;
+  }
+
+  .ver-detalle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    flex-shrink: 0;
+    border: none;
+    border-radius: var(--radio-boton);
+    background: transparent;
+    color: var(--color-texto-suave);
+    cursor: pointer;
+    transition: background-color var(--transicion);
+  }
+
+  .ver-detalle:hover {
+    background: var(--color-gris-100);
+    color: var(--color-texto);
+  }
+
+  .ver-detalle:focus-visible {
+    outline: 2px solid var(--color-primario);
+    outline-offset: 1px;
+  }
+
   .titulo.sin-leer {
     font-weight: 600;
   }
