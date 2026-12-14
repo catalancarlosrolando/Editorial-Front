@@ -134,9 +134,11 @@ function armarFormData(datos, adjuntos) {
       // null no se puede mandar en FormData: cadena vacía = limpiar el campo.
       fd.append(clave, '')
     } else if (typeof valor === 'object') {
-      // FormData solo acepta strings/blob; para objetos (p. ej. content) se
-      // serializa JSON para que Laravel lo reciba completo.
-      fd.append(clave, JSON.stringify(valor))
+      // FormData no soporta objetos anidados: se envían como clave[subclave]
+      // para que Laravel los parsee como array asociativo (p. ej. content).
+      for (const [subclave, subvalor] of Object.entries(valor)) {
+        fd.append(`${clave}[${subclave}]`, subvalor ?? '')
+      }
     } else {
       fd.append(clave, valor)
     }

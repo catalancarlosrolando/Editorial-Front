@@ -3,13 +3,11 @@
    tiene su propio <style> scoped con la misma gramática. */
 
 :root {
+  color-scheme: light;
   /* Colores semánticos: 500 base · 600 hover/texto · 50 fondos suaves */
-  --color-primario: #3b82f6;
-  /* blue-500 */
-  --color-primario-hover: #2563eb;
-  /* blue-600 */
-  --color-primario-suave: #eff6ff;
-  /* blue-50: ítem activo */
+  --color-primario: #9a1915;
+  --color-primario-hover: #7d1411;
+  --color-primario-suave: #f9e8e8;
   --color-peligro: #ef4444;
   /* red-500 */
   --color-peligro-hover: #dc2626;
@@ -20,27 +18,27 @@
   /* green-600 */
 
   /* Grises (escala Zinc): superficies, divisores y texto */
-  --color-fondo: #fafafa;
-  /* gray-50: body y hover de fila */
+  --color-fondo: #e8eaef;
+  /* fondo con mayor contraste para que los paneles resalten */
   --color-panel: #ffffff;
-  /* gray-80: Cabecera fila */
-  --color-header: #dfdcdc;
-  --color-gris-100: #f4f4f5;
+  /* Cabecera fila */
+  --color-header: #d4d4d8;
+  --color-gris-100: #e4e4e7;
   /* hover de ítems de navegación */
-  --color-borde: #e4e4e7;
-  /* gray-200: divisores de tablas y paneles */
-  --color-borde-fuerte: #d4d4d8;
-  /* gray-300: bordes de inputs y botones neutros */
+  --color-borde: #d4d4d8;
+  /* gray-300: divisores de tablas y paneles */
+  --color-borde-fuerte: #a1a1aa;
+  /* gray-400: bordes de inputs y botones neutros */
   --color-texto: #09090b;
   /* gray-950 */
-  --color-texto-medio: #52525b;
-  /* gray-600 */
-  --color-texto-suave: #71717a;
-  /* gray-500: labels de celda, meta */
+  --color-texto-medio: #3f3f46;
+  /* gray-700 */
+  --color-texto-suave: #52525b;
+  /* gray-600: labels de celda, meta */
 
   /* Panel = ring 1px 5% + sombra suave (combo medido del sistema) */
-  --anillo: 0 0 0 1px rgb(9 9 9 / 0.05);
-  --sombra: 0 1px 3px rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --anillo: 0 0 0 1px rgb(9 9 9 / 0.08);
+  --sombra: 0 1px 3px rgb(0 0 0 / 0.12), 0 1px 2px -1px rgb(0 0 0 / 0.1);
 
   /* Radios: botones 6 · inputs 8 · paneles 12 */
   --radio-boton: 6px;
@@ -49,6 +47,30 @@
 
   /* Motion: transición global 150ms · filas 75ms */
   --transicion: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-primario: #d94843;
+  --color-primario-hover: #e05a55;
+  --color-primario-suave: rgb(217 72 67 / 0.18);
+  --color-peligro: #f87171;
+  --color-peligro-hover: #ef4444;
+  --color-exito: #4ade80;
+  --color-exito-texto: #4ade80;
+
+  --color-fondo: #222936;
+  --color-panel: #2b3444;
+  --color-header: #1b212c;
+  --color-gris-100: #333e50;
+  --color-borde: #3b475c;
+  --color-borde-fuerte: #4e5d78;
+  --color-texto: #f4f4f5;
+  --color-texto-medio: #d4d4d8;
+  --color-texto-suave: #a1a1aa;
+
+  --anillo: 0 0 0 1px rgb(255 255 255 / 0.06);
+  --sombra: 0 1px 3px rgb(0 0 0 / 0.35), 0 1px 2px -1px rgb(0 0 0 / 0.3);
 }
 
 * {
@@ -189,6 +211,9 @@ h2 {
   transition: background-color 75ms;
 }
 
+.tabla tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--color-gris-100) 45%, var(--color-panel));
+}
 
 .tabla tbody tr:hover {
   background: var(--color-fondo);
@@ -200,6 +225,10 @@ h2 {
 }
 
 @media (width < 40rem) {
+  .envoltura-tabla {
+    max-height: none;
+    overflow-x: visible;
+  }
 
   /* Ocultar el encabezado sin quitarlo de los lectores de pantalla */
   .tabla thead {
@@ -213,18 +242,31 @@ h2 {
   .tabla,
   .tabla tbody {
     display: block;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    white-space: normal;
   }
 
   /* La fila pasa a ser una card */
   .tabla tbody tr {
     display: block;
     position: relative;
-    padding: 12px 16px;
+    padding: 16px;
     margin-bottom: 12px;
-    background: var(--color-fondo, #fff);
+    background: var(--color-panel);
     border: 1px solid var(--color-borde);
-    border-radius: 12px;
-    box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+    border-radius: var(--radio-panel);
+    box-shadow: var(--anillo), var(--sombra);
+  }
+
+  .tabla tbody tr:last-child {
+    margin-bottom: 0;
+  }
+
+  .tabla tbody tr:hover {
+    background: var(--color-panel);
+    border-color: var(--color-borde-fuerte);
   }
 
   /* Cada celda: etiqueta a la izquierda, valor a la derecha */
@@ -233,14 +275,17 @@ h2 {
     justify-content: space-between;
     align-items: center;
     gap: 12px;
-    padding: 8px 0;
+    padding: 10px 0;
     border: none;
     border-bottom: 1px dashed var(--color-borde);
     text-align: right;
+    color: var(--color-texto);
   }
 
-  .tabla td:last-child {
+  .tabla td:last-child,
+  .tabla td:nth-last-child(2) {
     border-bottom: none;
+    padding-bottom: 0;
   }
 
   .celda-etiqueta {
@@ -249,17 +294,17 @@ h2 {
     font-size: 0.75rem;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.03em;
-    color: var(--color-texto-suave, #6b7280);
+    letter-spacing: 0.04em;
+    color: var(--color-texto-suave);
     text-align: left;
   }
 
-  /* Primera celda (usuario): como encabezado de la card */
+  /* Primera celda (título/usuario): como encabezado de la card */
   .tabla td:first-child {
     display: block;
     text-align: left;
-    padding-right: 40px;
-    padding-left: 0px;
+    padding: 0 40px 12px 0;
+    margin-bottom: 4px;
     /* deja espacio para el menú */
     border-bottom: 1px solid var(--color-borde);
   }
@@ -271,20 +316,21 @@ h2 {
   .tabla td:first-child .nombre {
     display: block;
     font-weight: 600;
+    color: var(--color-texto);
   }
 
   .tabla td:first-child .email {
     display: block;
     font-size: 0.85rem;
-    color: var(--color-texto-suave, #6b7280);
+    color: var(--color-texto-suave);
     word-break: break-all;
   }
 
   /* Acciones: menú arriba a la derecha de la card */
   .tabla td:last-child {
     position: absolute;
-    top: 8px;
-    right: 8px;
+    top: 12px;
+    right: 12px;
     padding: 0;
   }
 

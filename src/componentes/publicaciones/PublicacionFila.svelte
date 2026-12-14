@@ -37,7 +37,9 @@
       >
         <Icono nombre="ojo" tamano={16} />
       </button>
-      <span class="nombre">{post.name}</span>
+      <div>
+        <span class="nombre">{post.name}</span>
+      </div>
     </span>
   </td>
   <td>
@@ -124,6 +126,7 @@
 
   .nombre {
     font-weight: 600;
+    white-space: wrap;
   }
 
   .canales {
