@@ -5,7 +5,7 @@
   import { etiquetaEstado } from "./estados-publicacion.js";
   import { leerContenidoPublicacion } from "../../engine/publicationContent.js";
 
-  // Contenido del detalle de una publicación (etapa D), adentro del
+  // Contenido del detalle de una publicación, adentro del
   // DialogoPublicacion (lo usan Publicaciones y Moderación). Muestra los
   // mismos 4 estados que un listado: cargando / error (con Reintentar) /
   // datos. El resumen de la fila basta para el encabezado; el cuerpo sale
@@ -36,7 +36,11 @@
   {:else if error}
     <MensajeError mensaje={error} {onReintentar} />
   {:else if datos}
-    <p class="contenido" style:background={contenido.backgroundColor} style:color={contenido.fontColor}>
+    <p
+      class="contenido"
+      style:background={contenido.backgroundColor}
+      style:color={contenido.fontColor}
+    >
       {contenido.text}
     </p>
 

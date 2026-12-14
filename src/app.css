@@ -19,12 +19,13 @@
 
   /* Grises (escala Zinc): superficies, divisores y texto */
   --color-fondo: #e8eaef;
+  --color-fondo-hover: #eecdcb;
   /* fondo con mayor contraste para que los paneles resalten */
   --color-panel: #ffffff;
   /* Cabecera fila */
   --color-header: #50201f;
   --color-font-header: #f4f4f5;
-  --color-gris-100: #e4e4e7;
+  --color-gris-100: #f3f3f8;
   /* hover de ítems de navegación */
   --color-borde: #d4d4d8;
   /* gray-300: divisores de tablas y paneles */
@@ -61,6 +62,7 @@
   --color-exito-texto: #4ade80;
 
   --color-fondo: #222936;
+  --color-fondo-hover: #1d0e0e;
   --color-panel: #2b3444;
   --color-header: #50201f;
   --color-font-header: #f4f4f5;
@@ -222,7 +224,7 @@ h2 {
 }
 
 .tabla tbody tr:hover td {
-  background: var(--color-fondo);
+  background: var(--color-fondo-hover);
 }
 
 /* La etiqueta de celda solo existe en modo tarjeta */

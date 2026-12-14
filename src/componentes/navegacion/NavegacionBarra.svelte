@@ -80,20 +80,26 @@
   nav {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 8px;
     flex: 1;
     overflow-y: auto;
   }
 
   /* Encabezado de grupo de navegación, como en la sidebar de referencia */
   .grupo {
-    margin: 0 0 6px;
+    margin: 0 0 0.375rem;
     padding: 0 0.75rem;
     font-size: 0.6875rem;
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--color-texto-suave);
+    color: var(--color-texto);
+  }
+
+  .grupo:not(:first-child) {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-borde);
   }
 
   nav a {
@@ -102,7 +108,7 @@
     gap: 0.65rem;
     padding: 0.5rem 0.75rem;
     border-radius: var(--radio-boton);
-    color: var(--color-texto-medio);
+    color: var(--color-texto-suave);
     font-size: 0.875rem;
     font-weight: 500;
     text-decoration: none;
