@@ -9,6 +9,7 @@
     tieneRol,
   } from "./sesion.svelte.js";
   import { navegacion } from "./navegacion.svelte.js";
+  import { tema, alternarTema } from "./tema.svelte.js";
   import { logout, usuarioActual } from "./api/sesion.api.js";
   import Icono from "./componentes/comunes/Icono.svelte";
   import Spinner from "./componentes/comunes/Spinner.svelte";
@@ -138,7 +139,20 @@
           <Icono nombre="menu" />
         </button>
         <span class="seccion-actual">{nombreSeccion}</span>
-        <CampanaNotificaciones />
+        <div class="topbar-acciones">
+          <button
+            type="button"
+            class="boton-tema"
+            aria-label={tema.actual === "dark"
+              ? "Cambiar a modo claro"
+              : "Cambiar a modo oscuro"}
+            title={tema.actual === "dark" ? "Modo claro" : "Modo oscuro"}
+            onclick={alternarTema}
+          >
+            <Icono nombre={tema.actual === "dark" ? "sol" : "luna"} />
+          </button>
+          <CampanaNotificaciones />
+        </div>
       </header>
       {#if sesion.usuario && sesion.usuario.email_verified_at === null}
         <AvisoVerificacionEmail />
@@ -314,6 +328,34 @@
     padding: 0.55rem 1rem;
   }
 
+  .topbar-acciones {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .boton-tema {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--radio-boton);
+    border: 1px solid var(--color-borde);
+    background: var(--color-panel);
+    color: var(--color-texto-medio);
+    cursor: pointer;
+    transition:
+      background-color var(--transicion),
+      color var(--transicion);
+  }
+
+  .boton-tema:hover {
+    background: var(--color-gris-100);
+    color: var(--color-texto);
+  }
+
   .hamburguesa {
     display: inline-flex;
     align-items: center;
@@ -359,7 +401,35 @@
       margin-left: 250px;
     }
 
-    .hamburguesa {
+    .topbar-acciones {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .boton-tema {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--radio-boton);
+    border: 1px solid var(--color-borde);
+    background: var(--color-panel);
+    color: var(--color-texto-medio);
+    cursor: pointer;
+    transition:
+      background-color var(--transicion),
+      color var(--transicion);
+  }
+
+  .boton-tema:hover {
+    background: var(--color-gris-100);
+    color: var(--color-texto);
+  }
+
+  .hamburguesa {
       display: none;
     }
 
