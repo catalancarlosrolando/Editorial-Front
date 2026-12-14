@@ -51,6 +51,9 @@
       {/if}
     </span>
   </Boton>
+  {#if activos > 0 && onLimpiar}
+    <Boton variante="neutra" onclick={onLimpiar}>Limpiar filtros</Boton>
+  {/if}
 </div>
 
 {#if abierto}
@@ -89,6 +92,9 @@
 <style>
   .gatillo {
     display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
   }
 
   .contenido-gatillo {

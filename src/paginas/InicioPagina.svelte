@@ -3,7 +3,10 @@
   import { sesion, tieneRol } from "../sesion.svelte.js";
   import { navegacion } from "../navegacion.svelte.js";
   import { useInicio } from "../hooks/useInicio.svelte.js";
-  import { etiquetaEstado, etiquetaTipo } from "../componentes/publicaciones/estados-publicacion.js";
+  import {
+    etiquetaEstado,
+    etiquetaTipo,
+  } from "../componentes/publicaciones/estados-publicacion.js";
   import BannerBienvenida from "../componentes/inicio/BannerBienvenida.svelte";
   import TarjetaKpi from "../componentes/inicio/TarjetaKpi.svelte";
 
@@ -12,15 +15,15 @@
   const esAdmin = $derived(tieneRol("admin"));
   const esModerador = $derived(!esAdmin && tieneRol("moderador"));
   const rolPrincipal = $derived(
-    esAdmin ? "admin" : esModerador ? "moderador" : "publicador"
+    esAdmin ? "admin" : esModerador ? "moderador" : "publicador",
   );
 
   const descripcionBanner = $derived(
     esAdmin
-      ? "Panorámica general de la plataforma: publicaciones, usuarios y dispositivos activos."
+      ? "Monitorea las publicaciones, usuarios y dispositivos activos."
       : esModerador
-        ? "Resumen de la cola de moderación y estado actual de las publicaciones."
-        : "Seguí el estado de tu última publicación y tus indicadores históricos."
+        ? "Resumen de moderación y estado actual de las publicaciones."
+        : "Seguí el estado de tu última publicación y tus indicadores históricos.",
   );
 
   // Página protegida: sin sesión no hay nada que ver acá.
@@ -38,13 +41,15 @@
     return new Date(fecha).toLocaleDateString("es-AR", {
       day: "2-digit",
       month: "short",
-      year: "numeric"
+      year: "numeric",
     });
   }
 
   function claseEstado(estado) {
-    if (estado === "published" || estado === "approved_by_moderator") return "estado-exito";
-    if (estado === "pending_review" || estado === "scheduled") return "estado-aviso";
+    if (estado === "published" || estado === "approved_by_moderator")
+      return "estado-exito";
+    if (estado === "pending_review" || estado === "scheduled")
+      return "estado-aviso";
     if (estado === "draft") return "estado-neutro";
     return "estado-neutro";
   }
@@ -175,22 +180,30 @@
     <section class="bloque">
       <div class="bloque-cabecera">
         <h2>Últimas publicaciones pendientes</h2>
-        <a href="/moderacion" class="enlace-ver-todo">Ir a la cola completa →</a>
+        <a href="/moderacion" class="enlace-ver-todo">
+          Ir a la cola completa →
+        </a>
       </div>
 
       <div class="tarjeta lista-pendientes">
         {#if inicio.cargando}
           <p class="estado-vacio">Cargando publicaciones pendientes...</p>
         {:else if inicio.pendientesModeracion.length === 0}
-          <p class="estado-vacio">No hay publicaciones pendientes de aprobación.</p>
+          <p class="estado-vacio">
+            No hay publicaciones pendientes de aprobación.
+          </p>
         {:else}
           <ul class="pendientes-ul">
             {#each inicio.pendientesModeracion as post (post.id)}
               <li class="pendiente-item">
                 <div class="pendiente-info">
-                  <span class="pendiente-titulo">{post.name || post.title || `Publicación #${post.id}`}</span>
+                  <span class="pendiente-titulo">
+                    {post.name || post.title || `Publicación #${post.id}`}
+                  </span>
                   <span class="pendiente-meta">
-                    {post.user?.name ?? "Autor desconocido"} · {etiquetaTipo(post.type)} · {formatoFecha(post.created_at)}
+                    {post.user?.name ?? "Autor desconocido"} · {etiquetaTipo(
+                      post.type,
+                    )} · {formatoFecha(post.created_at)}
                   </span>
                 </div>
                 <a href="/moderacion" class="btn-revisar">Revisar</a>
@@ -246,7 +259,9 @@
           <p class="estado-vacio">Cargando tu última publicación...</p>
         {:else if !inicio.ultimaPublicacion}
           <div class="ultima-vacia">
-            <p class="estado-vacio">Todavía no tenés publicaciones registradas.</p>
+            <p class="estado-vacio">
+              Todavía no tenés publicaciones registradas.
+            </p>
             <a href="/publicaciones" class="btn-revisar">Crear publicación</a>
           </div>
         {:else}
@@ -254,16 +269,22 @@
           <div class="ultima-contenido">
             <div class="ultima-info">
               <div class="ultima-titulo-fila">
-                <h3>{ultima.name || ultima.title || `Publicación #${ultima.id}`}</h3>
+                <h3>
+                  {ultima.name || ultima.title || `Publicación #${ultima.id}`}
+                </h3>
                 <span class="badge-estado {claseEstado(ultima.status)}">
                   {etiquetaEstado(ultima.status)}
                 </span>
               </div>
               <p class="ultima-meta">
-                Tipo: {etiquetaTipo(ultima.type)} · Creada el {formatoFecha(ultima.created_at)}
+                Tipo: {etiquetaTipo(ultima.type)} · Creada el {formatoFecha(
+                  ultima.created_at,
+                )}
               </p>
             </div>
-            <a href="/publicaciones" class="btn-revisar">Ver en publicaciones</a>
+            <a href="/publicaciones" class="btn-revisar">
+              Ver en publicaciones
+            </a>
           </div>
         {/if}
       </div>
