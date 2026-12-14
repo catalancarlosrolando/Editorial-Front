@@ -25,11 +25,17 @@
     <Boton
       variante="neutra"
       deshabilitado={cargando || pagina <= 1}
+      onclick={() => onCambiar(1)}
+    >
+      « Primera
+    </Boton>
+    <Boton
+      variante="neutra"
+      deshabilitado={cargando || pagina <= 1}
       onclick={() => onCambiar(pagina - 1)}
     >
       ← Anterior
     </Boton>
-    <!-- agregar boton a primera pagina-->
     <Boton
       variante="neutra"
       deshabilitado={cargando || pagina >= ultimaPagina}
