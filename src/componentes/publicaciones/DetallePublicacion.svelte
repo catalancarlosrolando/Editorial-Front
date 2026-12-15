@@ -184,6 +184,17 @@
     padding-left: 1.25rem;
   }
 
+  .adjuntos img {
+    display: block;
+    width: 100%;
+    max-width: 16rem;
+    max-height: 12rem;
+    object-fit: cover;
+    border-radius: var(--radio-campo);
+    border: 1px solid var(--color-borde);
+    margin-top: 0.25rem;
+  }
+
   .sin-dato {
     color: var(--color-texto-suave);
   }
