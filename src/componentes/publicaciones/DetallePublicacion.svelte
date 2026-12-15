@@ -104,7 +104,7 @@
         <ul>
           {#each datos.attachments as adjunto (adjunto.id)}
             <li>
-              <span class="mono">{adjunto.mime_type}</span> · {adjunto.path}
+              <span class="mono">{adjunto.mime_type}</span>
             </li>
             <li>
               <img src="http://localhost:8080/storage/{adjunto.path}" alt="" />
