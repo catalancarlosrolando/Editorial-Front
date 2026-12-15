@@ -4,6 +4,7 @@
   import { sesion, tienePermiso, tieneRol } from "../sesion.svelte.js";
   import { navegacion } from "../navegacion.svelte.js";
   import { usePublicaciones } from "../hooks/usePublicaciones.svelte.js";
+  import { useHistorialPublicacion } from "../hooks/useHistorialPublicacion.svelte.js";
   import Spinner from "../componentes/comunes/Spinner.svelte";
   import MensajeError from "../componentes/comunes/MensajeError.svelte";
   import Vacio from "../componentes/comunes/Vacio.svelte";
@@ -13,9 +14,11 @@
   import PublicacionesFiltros from "../componentes/publicaciones/PublicacionesFiltros.svelte";
   import PublicacionesListado from "../componentes/publicaciones/PublicacionesListado.svelte";
   import PublicacionForm from "../componentes/publicaciones/PublicacionForm.svelte";
+  import DialogoHistorialPublicacion from "../componentes/publicaciones/DialogoHistorialPublicacion.svelte";
   import { TIPOS_POST } from "../componentes/publicaciones/estados-publicacion.js";
 
   const publicaciones = usePublicaciones();
+  const historial = useHistorialPublicacion();
 
   // Página protegida por el permiso 'editar-contenido'. Si el
   // usuario no lo tiene, ni siquiera se intenta el fetch: se muestra el
@@ -77,6 +80,13 @@
         etiqueta: "Enviar a moderación",
         icono: "enviar",
         alElegir: () => publicaciones.transicionar(post, "submit"),
+      });
+    }
+    if (esDuenio || esPrivilegiado) {
+      items.push({
+        etiqueta: "Historial",
+        icono: "reloj",
+        alElegir: () => historial.cargar(post, 1, { action: "", date_from: "", date_to: "" }),
       });
     }
     if (
@@ -293,6 +303,12 @@
       />
     {/if}
   {/if}
+
+  <DialogoHistorialPublicacion
+    {historial}
+    onCerrar={() => historial.limpiar()}
+    onRestaurado={() => publicaciones.cargar(publicaciones.paginaActual, publicaciones.filtros)}
+  />
 </div>
 
 {#if dialogo}

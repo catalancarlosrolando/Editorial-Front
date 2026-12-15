@@ -237,3 +237,98 @@ export async function eliminar(token, id, motivo) {
   if (!res.ok) throw new Error('HTTP ' + res.status)
   return { mensaje: respuesta.message }
 }
+
+// GET /posts/{post}/history — historial paginado (20 por página).
+// Filtros opcionales: action, user_id, date_from, date_to.
+export async function listarHistorial(token, postId, pagina = 1, filtros = {}) {
+  const params = new URLSearchParams()
+  params.set('page', pagina)
+  for (const [clave, valor] of Object.entries(filtros)) {
+    if (valor !== '' && valor !== null && valor !== undefined) {
+      params.set(clave, valor)
+    }
+  }
+  const res = await fetch(`${BASE_URL}/posts/${postId}/history?${params.toString()}`, {
+    headers: {
+      'Accept': 'application/json',
+      'Authorization': 'Bearer ' + token
+    }
+  })
+  if (res.status === 401) throw new Error('SESION_INVALIDA')
+  if (res.status === 403) {
+    const cuerpo = await res.json().catch(() => ({}))
+    throw new Error(cuerpo.message ?? 'No tenés permiso para ver el historial de esta publicación.')
+  }
+  if (!res.ok) throw new Error('HTTP ' + res.status)
+  const cuerpo = await res.json()
+  const datos = cuerpo.data ?? {}
+  return {
+    items: Array.isArray(datos.data) ? datos.data : [],
+    paginaActual: datos.current_page ?? 1,
+    ultimaPagina: datos.last_page ?? 1,
+    total: datos.total ?? 0
+  }
+}
+
+// GET /posts/{post}/history/compare?version_a={id}&version_b={id}
+export async function compararHistorial(token, postId, versionA, versionB) {
+  const params = new URLSearchParams({ version_a: versionA, version_b: versionB })
+  const res = await fetch(`${BASE_URL}/posts/${postId}/history/compare?${params.toString()}`, {
+    headers: {
+      'Accept': 'application/json',
+      'Authorization': 'Bearer ' + token
+    }
+  })
+  if (res.status === 401) throw new Error('SESION_INVALIDA')
+  const cuerpo = await res.json().catch(() => ({}))
+  if (res.status === 403 || res.status === 404 || res.status === 422) {
+    return { error: cuerpo.message ?? 'No se pudo comparar las versiones.' }
+  }
+  if (!res.ok) throw new Error('HTTP ' + res.status)
+  return { datos: cuerpo.data }
+}
+
+// POST /posts/{post}/history/{history}/restore
+// Body: {} o { confirm: true } cuando el post está en scheduled y es mod/admin.
+export async function restaurarHistorial(token, postId, historyId, confirm = false) {
+  const res = await fetch(`${BASE_URL}/posts/${postId}/history/${historyId}/restore`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json',
+      'Authorization': 'Bearer ' + token
+    },
+    body: JSON.stringify(confirm ? { confirm: true } : {})
+  })
+  if (res.status === 401) throw new Error('SESION_INVALIDA')
+  const cuerpo = await res.json().catch(() => ({}))
+  if (res.status === 403 || res.status === 422) {
+    return {
+      error: cuerpo.message ?? 'No se pudo restaurar la versión.',
+      requiereConfirmacion: res.status === 422 && !confirm
+    }
+  }
+  if (!res.ok) throw new Error('HTTP ' + res.status)
+  return { post: cuerpo.data, mensaje: cuerpo.message }
+}
+
+// GET /posts/{post}/history/export — descarga directa CSV con BOM UTF-8.
+export async function exportarHistorialCsv(token, postId) {
+  const res = await fetch(`${BASE_URL}/posts/${postId}/history/export`, {
+    headers: {
+      'Authorization': 'Bearer ' + token
+    }
+  })
+  if (res.status === 401) throw new Error('SESION_INVALIDA')
+  if (res.status === 403) {
+    const cuerpo = await res.json().catch(() => ({}))
+    throw new Error(cuerpo.message ?? 'No tenés permiso para exportar el historial.')
+  }
+  if (!res.ok) throw new Error('HTTP ' + res.status)
+
+  const disposicion = res.headers.get('Content-Disposition') ?? ''
+  const match = disposicion.match(/filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/i)
+  const nombreArchivo = match ? match[1].replace(/['"]/g, '').trim() : `post-${postId}-history.csv`
+  const blob = await res.blob()
+  return { blob, nombreArchivo }
+}

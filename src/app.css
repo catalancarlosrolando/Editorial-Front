@@ -14,12 +14,12 @@
   /* red-600 */
   --color-exito: #22c55e;
   /* green-500 */
-  --color-exito-texto: #16a34a;
+  --color-exito-texto: #06402B;
   /* green-600 */
 
   /* Grises (escala Zinc): superficies, divisores y texto */
   --color-fondo: #e8eaef;
-  --color-fondo-hover: #eecdcb;
+  --color-fondo-hover: #ecdedd;
   /* fondo con mayor contraste para que los paneles resalten */
   --color-panel: #ffffff;
   /* Cabecera fila */
@@ -59,10 +59,10 @@
   --color-peligro: #f87171;
   --color-peligro-hover: #ef4444;
   --color-exito: #4ade80;
-  --color-exito-texto: #4ade80;
+  --color-exito-texto: #06402B;
 
   --color-fondo: #222936;
-  --color-fondo-hover: #1d0e0e;
+  --color-fondo-hover: #160b0b;
   --color-panel: #2b3444;
   --color-header: #50201f;
   --color-font-header: #f4f4f5;
