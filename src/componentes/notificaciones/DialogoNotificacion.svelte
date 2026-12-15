@@ -1,53 +1,32 @@
 <script>
-  import Icono from '../comunes/Icono.svelte'
+  import DialogoBase from "../comunes/DialogoBase.svelte";
+  import Icono from "../comunes/Icono.svelte";
 
   // Modal con el contenido completo de una notificación.
-  // Usa <dialog> nativo: showModal() atrapa el foco y close() lo devuelve al
-  // botón que lo abrió. Todo cierre (Escape, botón X, clic en el velo) termina
-  // en onclose, que sincroniza con el estado del listado.
-  let { notificacion = null, onCerrar } = $props()
-
-  let dialogo = $state(null)
-
-  $effect(() => {
-    const el = dialogo
-    if (!el) return
-    if (notificacion) {
-      if (!el.open) el.showModal()
-      const overflowPrevio = document.body.style.overflow
-      document.body.style.overflow = 'hidden'
-      return () => {
-        document.body.style.overflow = overflowPrevio
-      }
-    }
-    if (el.open) el.close()
-  })
-
-  function clicEnVelo(evento) {
-    if (evento.target === dialogo) dialogo.close()
-  }
+  let { notificacion = null, onCerrar } = $props();
 
   function formatoFecha(valor) {
-    if (!valor) return '—'
-    return new Date(valor).toLocaleString()
+    if (!valor) return "—";
+    return new Date(valor).toLocaleString();
   }
 </script>
 
-<!-- svelte-ignore a11y_click_events_have_key_events a11y_no_noninteractive_element_interactions -->
-<dialog
-  bind:this={dialogo}
-  class="dialogo-notificacion"
-  aria-labelledby="titulo-dialogo-notificacion"
-  onclick={clicEnVelo}
-  onclose={onCerrar}
+<DialogoBase
+  abierto={Boolean(notificacion)}
+  {onCerrar}
+  ariaLabelledby="titulo-dialogo-notificacion"
 >
-  {#if notificacion}
+  {#snippet children({ cerrar })}
     <div class="cabecera-dialogo">
       <div class="titulo-grupo">
         <h2 id="titulo-dialogo-notificacion">{notificacion.titulo}</h2>
         <div class="meta">
-          <span class="badge" class:si={notificacion.leida} class:neutra={!notificacion.leida}>
-            {notificacion.leida ? 'Leída' : 'Sin leer'}
+          <span
+            class="badge"
+            class:si={notificacion.leida}
+            class:neutra={!notificacion.leida}
+          >
+            {notificacion.leida ? "Leída" : "Sin leer"}
           </span>
           <span class="fecha">{formatoFecha(notificacion.fecha)}</span>
         </div>
@@ -56,35 +35,19 @@
         type="button"
         class="cerrar"
         aria-label="Cerrar detalle"
-        onclick={() => dialogo.close()}
+        onclick={cerrar}
       >
         <Icono nombre="cerrar" tamano={18} />
       </button>
     </div>
 
     <div class="cuerpo-dialogo">
-      <p class="mensaje">{notificacion.mensaje || '—'}</p>
+      <p class="mensaje">{notificacion.mensaje || "—"}</p>
     </div>
-  {/if}
-</dialog>
+  {/snippet}
+</DialogoBase>
 
 <style>
-  .dialogo-notificacion {
-    width: min(36rem, calc(100vw - 2rem));
-    max-height: calc(100vh - 2rem);
-    margin: auto;
-    padding: 0;
-    border: 1px solid var(--color-borde);
-    border-radius: var(--radio-panel);
-    background: var(--color-superficie);
-    color: var(--color-texto);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
-    overflow: auto;
-  }
-
-  .dialogo-notificacion::backdrop {
-    background: rgba(15, 23, 42, 0.45);
-  }
 
   .cabecera-dialogo {
     display: flex;

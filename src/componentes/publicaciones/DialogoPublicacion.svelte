@@ -1,63 +1,26 @@
 <script>
+  import DialogoBase from '../comunes/DialogoBase.svelte'
   import Icono from '../comunes/Icono.svelte'
   import DetallePublicacion from './DetallePublicacion.svelte'
 
   // Ventana de diálogo modal con el detalle de una publicación (etapa D).
-  // Reemplaza la fila expandible: la tabla renderiza este componente UNA sola
-  // vez y el estado (detalle/cargando/error) sigue viviendo en el hook; acá
-  // solo se sincroniza el <dialog> nativo con ese estado: abierto mientras
-  // haya detalle, cerrado cuando el hook lo pone en null. showModal() atrapa
-  // el foco y close() lo devuelve al botón que abrió (nativo del navegador).
-  // Todo cierre (Escape → cancel+close, botón X, clic en el velo) termina en
-  // el evento 'close', que avisa onCerrar: UN único punto de sincronización
-  // con el hook, sin importar la vía.
   let { detalle, cargandoDetalle, errorDetalle, onCerrar, onReintentar } = $props()
-
-  // El elemento <dialog>, vía bind:this.
-  let dialogo = $state(null)
-
-  // Sincroniza el <dialog> nativo con el estado del hook. Mientras está
-  // abierto bloquea el scroll del body; el cleanup del efecto lo restaura
-  // (al cerrar y también al desmontar el componente).
-  $effect(() => {
-    const el = dialogo
-    if (!el) return
-    if (detalle) {
-      if (!el.open) el.showModal()
-      const overflowPrevio = document.body.style.overflow
-      document.body.style.overflow = 'hidden'
-      return () => {
-        document.body.style.overflow = overflowPrevio
-      }
-    }
-    if (el.open) el.close()
-  })
-
-  // Clic en el velo (::backdrop): el navegador lo despacha sobre el propio
-  // <dialog>, así que target === dialogo distingue el velo de un clic dentro
-  // del contenido. El teclado ya está cubierto: Escape dispara el cierre
-  // nativo (cancel → close) sin necesidad de un handler de teclas acá.
-  function clicEnVelo(evento) {
-    if (evento.target === dialogo) dialogo.close()
-  }
 </script>
 
-<!-- svelte-ignore a11y_click_events_have_key_events a11y_no_noninteractive_element_interactions -->
-<dialog
-  bind:this={dialogo}
-  class="dialogo-publicacion"
-  aria-labelledby="titulo-dialogo-publicacion"
-  onclick={clicEnVelo}
-  onclose={onCerrar}
+<DialogoBase
+  abierto={Boolean(detalle)}
+  {onCerrar}
+  ariaLabelledby="titulo-dialogo-publicacion"
+  clase="dialogo-publicacion"
 >
-  {#if detalle}
+  {#snippet children({ cerrar })}
     <header class="cabecera">
       <h2 id="titulo-dialogo-publicacion">{detalle.resumen.name}</h2>
       <button
         type="button"
         class="cerrar"
         aria-label="Cerrar"
-        onclick={() => dialogo.close()}
+        onclick={cerrar}
       >
         <Icono nombre="cruzar" tamano={18} />
       </button>
@@ -71,33 +34,18 @@
         onReintentar={onReintentar}
       />
     </div>
-  {/if}
-</dialog>
+  {/snippet}
+</DialogoBase>
 
 <style>
-  /* Cáscara del diálogo: mismo panel del design system. El <dialog> nativo
-     ya se centra solo con showModal(); el display:flex queda limitado a
-     [open] porque dialog:not([open]) del navegador hace display:none y no
-     hay que pisarlo. */
-  .dialogo-publicacion {
-    width: min(48rem, 92vw);
+  :global(.dialogo-publicacion) {
+    --dialogo-ancho: 48rem;
     max-height: 90dvh;
-    padding: 0;
-    border: 1px solid var(--color-borde);
-    border-radius: var(--radio-panel);
-    background: var(--color-panel);
-    color: var(--color-texto);
-    box-shadow: var(--anillo), var(--sombra);
   }
 
-  .dialogo-publicacion[open] {
+  :global(.dialogo-publicacion[open]) {
     display: flex;
     flex-direction: column;
-  }
-
-  /* Velo del modal, igual que el de Confirmar. */
-  .dialogo-publicacion::backdrop {
-    background: rgb(9 9 9 / 0.4);
   }
 
   /* Encabezado fijo arriba: título + botón de cerrar. */
